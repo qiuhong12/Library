@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seig.reservationservice.mapper.ReservationMapper">
+
+    <select id="existsConflict" resultType="boolean">
+        SELECT EXISTS (
+            SELECT 1 FROM reservation_order
+            WHERE seat_id = #{seatId}
+              AND status IN (1, 2, 7) -- 只考虑待签到/使用中/暂离
+              AND reserve_date = DATE(#{startTime}) -- 确保只比较同一天的预约
+              AND start_time &lt; #{endTime}
+              AND end_time &gt; #{startTime}
+        )
+    </select>
+</mapper>

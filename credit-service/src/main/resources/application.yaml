@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: credit-service
+  profiles:
+    active: dev

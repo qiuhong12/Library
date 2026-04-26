@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      username: nacos  # 添加用户名
+      password: nacos  # 添加密码
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - http://localhost:5173
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allow-credentials: true
+      routes: # 手动路由表
+        # ================ 用户服务 ================
+        - id: user-service
+          uri: lb://user-service        # lb = 负载均衡
+          predicates:
+            - Path=/user/**              # 前端调用 /user/** 全部转发到 user-service
+        - id: admin-service  # 添加管理员服务路由
+          uri: lb://user-service        # 仍然指向 user-service
+          predicates:
+              - Path=/admin/**
+
+
+        # ================ 座位服务 ================
+        - id: seat-service
+          uri: lb://seat-service
+          predicates:
+            - Path=/seat/**
+
+        # ================ 预约服务 ================
+        - id: reservation-service
+          uri: lb://reservation-service
+          predicates:
+            - Path=/reservation/**
+          filters:
+             - StripPrefix=1
+        # ================ 通知服务 ================
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notification/**
+
+        # ================ 积分服务 ================
+        - id: credit-service
+          uri: lb://credit-service
+          predicates:
+            - Path=/credit/**
+
+        # ================ 反馈服务 ================
+        - id: feedback-service
+          uri: lb://feedback-service
+          predicates:
+            - Path=/feedback/**
+
+        # ================ 搜索服务 ================
+        - id: search-service
+          uri: lb://search-service
+          predicates:
+            - Path=/search/**
+
+        # ================ 统计服务 ================
+        - id: statistics-service
+          uri: http://localhost:8092
+          predicates:
+            - Path=/statistics/**
+server:
+  port: 8082
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+
+jwt:
+  secret: mySecretKeyMustBeLongerThan256BitsForHS512
+  white-list: /user/login,/user/register,/admin/login,/admin/register,/swagger-ui/,/v3/api-docs/,/actuator/,/search

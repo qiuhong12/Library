@@ -1,0 +1,33 @@
+# ShardingSphere 读写分离配置
+# 数据源配置
+dataSources:
+  master:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/library_seat_system?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  slave0:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: jdbc:mysql://127.0.0.101/library_seat_system?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+# 规则配置
+rules:
+  - !READWRITE_SPLITTING
+    dataSources:
+      ds:
+        writeDataSourceName: master
+        readDataSourceNames:
+          - slave0
+        loadBalancerName: roundRobin
+
+    loadBalancers:
+      roundRobin:
+        type: ROUND_ROBIN
+
+# 属性配置
+props:
+  sql-show: true

@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: seat-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: nacos
+      config:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: nacos
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # password: your_password   # 如有密码
+      connect-timeout: 2000ms
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+    sentinel:
+      transport:
+        dashboard: localhost:8090
+
+  datasource:
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    url: jdbc:shardingsphere:classpath:shardingsphere.yml
+
+seata:
+  registry: # TC服务注册中心的配置，微服务根据这些信息去注册中心获取tc服务地址
+    type: nacos # 注册中心类型 nacos
+    nacos:
+      server-addr: 127.0.0.1:8848 # nacos地址
+      namespace: "" # namespace，默认为空
+      group: DEFAULT_GROUP # 分组，默认是DEFAULT_GROUP
+      application: seata-server # seata服务名称
+      username: nacos
+      password: nacos
+  tx-service-group: library # 事务组名称
+  service:
+    vgroup-mapping: # 事务组与tc集群的映射关系
+      library: "default"
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+  mapper-locations: classpath*:/mapper/*.xml
+
+jwt:
+  secret: mySecretKeyMustBeLongerThan256BitsForHS512 # 生产环境务必使用更安全、更长的密钥，并从配置中心加载
+  # 或者使用环境变量
+  # secret: ${JWT_SECRET:defaultSecret}
+  expire: 86400000 # 1天 (毫秒)
+
+# 日志级别 (可选)
+logging:
+  level:
+    com.seig.userservice: DEBUG
+    org.springframework.security: DEBUG
+
+server:
+  port: 8085

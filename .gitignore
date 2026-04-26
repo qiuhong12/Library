@@ -1,0 +1,5 @@
+# 项目排除路径
+/common/target/
+/search-service/target/
+/statistics-service/target/
+/user-service/target/

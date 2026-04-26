@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="TemplatesSettings">
+    <option name="templateConfigs">
+      <TemplateContext>
+        <option name="generateConfig">
+          <GenerateConfig>
+            <option name="annotationType" value="MYBATIS_PLUS3" />
+            <option name="basePackage" value="generator" />
+            <option name="basePath" value="src/main/java" />
+            <option name="classNameStrategy" value="camel" />
+            <option name="encoding" value="UTF-8" />
+            <option name="extraClassSuffix" value="" />
+            <option name="ignoreFieldPrefix" value="" />
+            <option name="ignoreFieldSuffix" value="" />
+            <option name="ignoreTablePrefix" value="" />
+            <option name="ignoreTableSuffix" value="" />
+            <option name="moduleName" value="back" />
+            <option name="modulePath" value="$PROJECT_DIR$/common/src/main/java/com/seig/common/entity/src" />
+            <option name="moduleUIInfoList">
+              <list>
+                <ModuleInfoGo>
+                  <option name="basePath" value="src/main/java" />
+                  <option name="configFileName" value="domain.ftl" />
+                  <option name="configName" value="domain" />
+                  <option name="encoding" value="UTF-8" />
+                  <option name="fileName" value="${domain.fileName}" />
+                  <option name="fileNameWithSuffix" value="${domain.fileName}.java" />
+                  <option name="modulePath" value="$PROJECT_DIR$/common/src/main/java/com/seig/common/entity/src" />
+                  <option name="packageName" value="generator.domain" />
+                </ModuleInfoGo>
+              </list>
+            </option>
+            <option name="needToStringHashcodeEquals" value="true" />
+            <option name="needsComment" value="true" />
+            <option name="needsModel" value="true" />
+            <option name="relativePackage" value="domain" />
+            <option name="superClass" value="" />
+            <option name="tableUIInfoList">
+              <list>
+                <TableUIInfo>
+                  <option name="className" value="Admin" />
+                  <option name="tableName" value="admin" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="Announcement" />
+                  <option name="tableName" value="announcement" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="CreditRecord" />
+                  <option name="tableName" value="credit_record" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="CreditRule" />
+                  <option name="tableName" value="credit_rule" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="OrdinaryUser" />
+                  <option name="tableName" value="ordinary_user" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="ReservationOrder" />
+                  <option name="tableName" value="reservation_order" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="Seat" />
+                  <option name="tableName" value="seat" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="StudyArea" />
+                  <option name="tableName" value="study_area" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="UserCredit" />
+                  <option name="tableName" value="user_credit" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="UserFeedback" />
+                  <option name="tableName" value="user_feedback" />
+                </TableUIInfo>
+                <TableUIInfo>
+                  <option name="className" value="UserNotification" />
+                  <option name="tableName" value="user_notification" />
+                </TableUIInfo>
+              </list>
+            </option>
+            <option name="templatesName" value="openapi3" />
+          </GenerateConfig>
+        </option>
+        <option name="moduleName" value="back" />
+        <option name="projectPath" value="$PROJECT_DIR$" />
+        <option name="templateName" value="openapi3" />
+      </TemplateContext>
+    </option>
+  </component>
+</project>
